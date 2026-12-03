@@ -50,6 +50,11 @@ namespace SVGPathTwicker
             strOutput.Append("Layer;Category;Name;Row;");
             strOutput.Append(SvgPathMapElement.CSVHeader);
             int irow = 0;
+            if (!Directory.Exists(STARTUPDIR))
+            {
+                Console.WriteLine("XML folder does not exists");
+                return;
+            }
             string[] files = Directory.GetFiles(STARTUPDIR, "*.svg");
             Console.WriteLine("fetching all *.svg files from {0}", STARTUPDIR);
             foreach (string file in files)
